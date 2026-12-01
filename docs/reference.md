@@ -16,12 +16,14 @@ Every export of `@pitolabs/agent-whatsapp` (one entry point, `.`). How to wire t
 
 |Export|What it does|
 |---|---|
-|`whatsappHandler({ log, admit, gate, stt, approvedKey?, onTurn?, turns?, batching? })`|The `ChannelHandler` (see the guide's pipeline). `approvedKey` receives the gate's approved summary in the request context; `onTurn({ conversation, sender })` runs once the pass is granted (a throw is logged, never fails the turn).|
+|`whatsappHandler({ log, admit, inbox, stt, onTurn?, turns?, batching? })`|The `ChannelHandler` (see the guide's pipeline). `onTurn({ conversation, sender })` runs once the pass is granted (a throw is logged, never fails the turn).|
 |`Admit`, `HandlerOptions`, `WhatsAppHandlerDeps`|Its types. `batching: false` runs each message as its own turn (tests).|
 |`burstHandler({ accept, sender, turn?, timing?, turns?, key? })`|The generic Mastra burst handler under `whatsappHandler`.|
 |`mergeInto(target, messages)`|Texts (blank-line separated) and attachments of `messages` into `target`, `formatted` re-parsed.|
 |`createBurstQueue({ run, group?, timing?, turns? })`, `TurnQueue`, `DEFAULT_TIMING`|Framework-free batching: `push(key, item)` settles with its batch's run.|
 |`filesOf(message)`|The archivable attachments (PDF, images, office files, ≤ 16 MB), downloaded once and served again to the model.|
+|`Inbox`, `InboxFile`|Each conversation's files from its latest turn that had any: `setFiles(conversation, files)` (an empty list keeps the earlier ones), `files(conversation)`.|
+|`grantPass(ctx, { conversation, sender })`, `whoOf(ctx, where)`, `Who`|The run's pass: minted by the handler after admission (or by a host for its own trusted path); `whoOf` returns it or throws `sem conversa do WhatsApp: escrita só pelo <where>`.|
 
 ## Senders and groups
 

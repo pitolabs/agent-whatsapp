@@ -30,6 +30,9 @@ Built for [Mastra](https://mastra.ai) Channels on the Chat SDK and the
   `[Áudio transcrito] …` in the message the agent reads.
 - 🚪 **Admission in your hands**: an `Admit` function decides per raw message and stamps the request context;
   `samePhone` compares Brazilian numbers with or without the ninth digit.
+- 🪪 **Files and a pass for your tools**: each turn's PDFs and photos land in an `Inbox` per conversation, and the run
+  carries a pass that `whoOf` reads, so a tool knows who is writing and where; a run from Studio or the HTTP API has
+  none and cannot forge one.
 - ✍️ **WhatsApp formatting**: `WhatsAppConverter` turns the model's Markdown into WhatsApp marks (tables become list
   lines), and `WHATSAPP_FORMAT` tells the model what WhatsApp can show.
 - 👥 **Groups by @ only**: `mentionsBot` reads native mentions (`contextInfo.mentionedJid`), which the Chat SDK alone
@@ -51,15 +54,14 @@ bun add @pitolabs/agent-whatsapp      # or: npm install @pitolabs/agent-whatsapp
 
 ```ts
 import { Agent } from "@mastra/core/agent";
-import { ApprovalGate } from "@pitolabs/agent-docs/mastra";
-import { linkedDevice, samePhone, senderPhone, sttConfig, WHATSAPP_FORMAT, whatsappHandler } from "@pitolabs/agent-whatsapp";
+import { Inbox, linkedDevice, samePhone, senderPhone, sttConfig, WHATSAPP_FORMAT, whatsappHandler } from "@pitolabs/agent-whatsapp";
 
 const device = await linkedDevice({ authDir: "./whatsapp-auth", userName: "Clerk", logPrefix: "clerk" });
 const staff = ["15550100100"];
 
 const handler = whatsappHandler({
 	log: "clerk",
-	gate: new ApprovalGate(),
+	inbox: new Inbox(),
 	stt: sttConfig({ url: process.env.STT_URL, token: process.env.STT_TOKEN }),
 	admit: (raw) => {
 		const phone = senderPhone(raw);

@@ -1,6 +1,6 @@
 {
 	"name": "@pitolabs/agent-whatsapp",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "A WhatsApp number as a Mastra agent channel: Baileys linked device, pairing page, one turn per burst of messages, voice notes to text, WhatsApp-flavoured Markdown",
 	"type": "module",
 	"license": "MIT",
@@ -52,7 +52,6 @@
 	},
 	"peerDependencies": {
 		"@mastra/core": ">=1.79.0",
-		"@pitolabs/agent-docs": ">=0.1.4",
 		"baileys": ">=7.0.0-rc14",
 		"chat": ">=4.43.0",
 		"chat-adapter-baileys": ">=2.1.0"
@@ -61,7 +60,6 @@
 		"@biomejs/biome": "2.6.7",
 		"@chat-adapter/state-memory": "4.45.0",
 		"@mastra/core": "1.82.0",
-		"@pitolabs/agent-docs": "0.1.4",
 		"@types/bun": "1.4.4",
 		"@types/node": "22.20.5",
 		"@types/qrcode": "1.5.6",

@@ -9,9 +9,10 @@ A public npm package: every push publishes. Setup, hooks and releases are in [CO
 - **No environment reads in `src/`:** the host passes values in (`sttConfig({ url, token })`); a default name, prefix
   or URL of one host does not belong here.
 - **One entry point:** every export goes through `src/index.ts`; no subpath exports.
-- **Behaviour the hosts rely on:** the handler's order (receipt on arrival, gate fed in arrival order, files, voice
-  notes, pass, stamp, dispatch) and the log lines' shape (`[<log>] ignored message <id>: <reason>`). A change there is
-  a minor version at least, with a line in the release notes.
+- **Behaviour the hosts rely on:** the handler's order (files to the inbox, voice notes, pass, stamp, dispatch), the
+  pass being unforgeable from a request body (`test/pass.test.ts`) and the log lines' shape
+  (`[<log>] ignored message <id>: <reason>`). A change there is a minor version at least, with a line in the release
+  notes.
 - **Proof before a push:** `bun run format:check && bun run typecheck && bun test && bun run build` and
   `sh scripts/privacy-scan.sh --staged`; the pre-push hook scans every outgoing commit.
 - **Release:** bump `version`, push, publish a GitHub release `vX.Y.Z`; `publish.yml` publishes through npm trusted

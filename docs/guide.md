@@ -9,10 +9,9 @@ How to put a Mastra agent on a WhatsApp number with this package. The exports ar
 WhatsApp ──► linked device (Baileys, chat-adapter-baileys)
          ──► Chat SDK routes: direct message, mention, subscribed thread
          ──► whatsappHandler
-               accept (on arrival):  isBaileysMessage → your Admit → gate receipt
+               accept (on arrival):  isBaileysMessage → your Admit
                burst (per thread):   2 s quiet, 8 s max, closed when another sender writes
-               turn (one at a time): gate.onMessage per message → files to the inbox
-                                     → voice notes to text → grantPass → your stamp
+               turn (one at a time): files to the inbox → voice notes to text → grantPass → your stamp
                                      → texts and attachments merged into the last message
          ──► your agent, once
 ```
@@ -76,9 +75,11 @@ const withTyping: ChannelHandler = (thread, message, defaultHandler, ctx) =>
 	handler(thread, message, (t, m) => during(t.id, () => defaultHandler(t, m)), ctx);
 ```
 
-## 6. Confirmation gate and files
+## 6. Files and the pass
 
-`whatsappHandler` needs an `ApprovalGate` from `@pitolabs/agent-docs`. It takes each message's receipt on arrival,
-feeds the gate in arrival order, and keeps the turn's PDFs, images and office files (16 MB each at most) as the
-conversation's inbox; the model reads the same bytes, downloaded once. `grantPass` marks the run as a WhatsApp turn:
-tools that act for a person check it with `whoOf`.
+`whatsappHandler` needs an `Inbox`. It keeps each turn's PDFs, images and office files (16 MB each at most) as the
+conversation's inbox, until a later turn with files replaces them; the model reads the same bytes, downloaded once,
+and your tools read them back with `inbox.files(conversation)`. `grantPass` marks the run as a WhatsApp turn: tools
+that act for a person call `whoOf(ctx, where)`, which returns `{ conversation, sender }` or throws for any run that
+did not come through the handler (Studio, the HTTP API). The pass is an object only this package mints, so a
+`requestContext` sent in a request body cannot forge it.
