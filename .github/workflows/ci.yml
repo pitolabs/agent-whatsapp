@@ -1,5 +1,5 @@
-# Actions are pinned by commit SHA (Renovate keeps the SHA and the version comment current) and Bun by version; the
-# lockfile pins the rest. The token is read-only.
+# Actions are pinned by commit SHA (dependency updates keep the SHA and the version comment current) and Bun by
+# version; the lockfile pins the rest. The token is read-only.
 name: ci
 on:
   push:

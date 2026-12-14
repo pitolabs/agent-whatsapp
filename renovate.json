@@ -1,6 +1,6 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["local>pitolabs/renovate-config", "local>pitolabs/renovate-config:automerge"],
+	"extends": ["local>pitolabs/renovate-config", "local>pitolabs/renovate-config:automerge", "local>pitolabs/renovate-config:security-only"],
 	"packageRules": [
 		{
 			"description": "@types/node follows the oldest Node in engines (>=22.13.0): newer types would accept APIs that break consumers on Node 22",
